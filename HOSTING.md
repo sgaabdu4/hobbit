@@ -21,13 +21,13 @@ Use `sandbox` for a development-signed iPhone app and `production` for a distrib
 
 `GET /healthz` is a public process health check. All functional routes require the pairing token. The authenticated `/health` route reports configuration and device registration; a successful call is still needed to verify the credentials.
 
-Deploy through GitHub Actions. The included workflow accepts only an owner-triggered run and uses a temporary deployment runner. The operator stages a reviewed release and credentials on the host first. Its temporary SSH key is restricted to that release's deployment command. The runner handles one job, then is removed. No application or signing keys go into the Actions log or image.
+Deploy through GitHub Actions. The included workflow accepts only an owner-triggered run and uses a temporary deployment runner. The operator stages a reviewed release and credentials on the host first. Its temporary SSH key is restricted to that release's deployment command. The runner handles one job, then is removed. Save the server address as the repository secret `HOBBIT_DEPLOY_HOST`, not as a variable, because Actions prints variables in the public log. No application or signing keys go into the Actions log or image.
 
 The deployment script uses a non-root container, a read-only root filesystem, resource limits and automatic restart. It runs the server tests before switching the container. It keeps the previous container for recovery. Back up the data directory separately. A single server is not a high-availability service; outages can still cause a missed call.
 
 ## iPhone
 
-Set `HOBBIT_SERVER_URL` to the HTTPS base address. A path prefix is supported. Run `node --env-file=.env scripts/prepare-hosted-device.mjs` after the server is ready. The script checks pairing and configuration before changing the ignored device configuration. Rebuild and install the iPhone app.
+Set `HOBBIT_SERVER_URL` to the HTTPS base address. A path prefix is supported. Run `node --env-file=.env scripts/prepare-hosted-device.mjs` after the server is ready. Before you switch the phone, copy `schedule.json` and `device.json` from the Mac to the hosted data directory: the phone replaces its saved habits with the list that the server returns, also when that list is empty. The script checks pairing and configuration before changing the ignored device configuration. Rebuild and install the iPhone app.
 
 Hosted connections use normal certificate validation. Local development connections keep their certificate pin. Open the installed app once to register its push token, and allow microphone access before testing a locked call.
 

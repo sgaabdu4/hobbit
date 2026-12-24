@@ -1,9 +1,6 @@
 name: Deploy hosted Hobbit
 on:
   workflow_dispatch:
-  push:
-    branches: [post-submission-audit]
-    paths: ['.github/workflows/hosted-deploy.yml']
 permissions:
   contents: read
 concurrency:
@@ -11,11 +8,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.repository == 'sgaabdu4/hobbit' && github.actor == 'sgaabdu4' && github.event_name != 'pull_request'
+    if: github.repository == 'sgaabdu4/hobbit' && github.actor == 'sgaabdu4'
     runs-on: [self-hosted, hobbit-deploy-once]
     timeout-minutes: 15
     env:
-      DEPLOY_HOST: ${{ vars.HOBBIT_DEPLOY_HOST }}
+      DEPLOY_HOST: ${{ secrets.HOBBIT_DEPLOY_HOST }}
     steps:
       - name: Deploy the reviewed release
         run: |

@@ -21,15 +21,18 @@ start_container() {
     --mount type=bind,src=/opt/hobbit/apns.p8,dst=/run/secrets/apns.p8,readonly "$1"
 }
 if [[ -n "$previous_image" ]]; then docker stop -t 20 hobbit; docker rename hobbit "hobbit-previous-$(date -u +%Y%m%dT%H%M%SZ)"; fi
-start_container "hobbit:$release_id"
 healthy=false
+if start_container "hobbit:$release_id"; then started=true; else started=false; fi
 for attempt in {1..30}; do
+  if [[ "$started" != true ]]; then break; fi
   if docker exec hobbit node -e 'fetch("http://127.0.0.1:8787/healthz").then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))'; then healthy=true; break; fi
   sleep 1
 done
 if [[ "$healthy" != true ]]; then
-  docker stop hobbit
-  docker rename hobbit "hobbit-failed-$(date -u +%Y%m%dT%H%M%SZ)"
+  if docker inspect hobbit >/dev/null 2>&1; then
+    docker stop hobbit
+    docker rename hobbit "hobbit-failed-$(date -u +%Y%m%dT%H%M%SZ)"
+  fi
   if [[ -n "$previous_image" ]]; then start_container "$previous_image"; fi
   exit 1
 fi
