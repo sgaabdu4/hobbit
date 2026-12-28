@@ -6,7 +6,7 @@ This remains a private, single-phone deployment. Do not distribute the paired ap
 
 ## Server
 
-Build the included Dockerfile with Node 26.12.0. Run one instance behind a trusted HTTPS reverse proxy. Do not publish the container's plain HTTP port to the internet.
+Build the included Dockerfile with Node 26.15.1. Run one instance behind a trusted HTTPS reverse proxy. Do not publish the container's plain HTTP port to the internet.
 
 Set these values outside Git:
 
