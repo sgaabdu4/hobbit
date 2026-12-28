@@ -39,7 +39,7 @@ test('hosted HTTP behind TLS protects routes and restores habits and push regist
     });
   }
   const request = (path, method = 'GET', body, token = secret) => fetch(`http://127.0.0.1:${port}${path}`, {
-    method, headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+    method, headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json', connection: 'close' },
     ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(10000)
   });
   await start();
