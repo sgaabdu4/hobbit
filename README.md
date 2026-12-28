@@ -24,7 +24,7 @@ Voice logs confirmed microphone input, received audio, transcript events and lou
 
 For calls without an awake Mac or shared Wi-Fi, see [hosted setup](HOSTING.md).
 
-You need Node 26.12.0, Xcode 27.2, an Apple Developer Program team and a physical iPhone.
+You need Node 26.15.1, Xcode 27.2, an Apple Developer Program team and a physical iPhone.
 
 1. Copy `.env.example` to `.env`.
 2. Add an OpenAI project key with Images, Live, Decisions and Responses access to `.env`.
